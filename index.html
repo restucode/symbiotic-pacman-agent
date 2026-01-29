@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYMBIOTIC-PACMAN AGENT</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="scanline"></div>
+
+    <div id="menu-screen" class="screen active">
+        <h1 class="neon-text glow">SYMBIOTIC-PACMAN AGENT</h1>
+        
+        <div class="menu-container neon-border">
+            <div class="form-group">
+                <label class="neon-text">Player Name:</label>
+                <input type="text" id="playerName" placeholder="Enter codename..." autocomplete="off" class="neon-input">
+            </div>
+
+            <div class="settings-grid">
+                <div class="form-group">
+                    <label class="neon-text">AI Difficulty:</label>
+                    <select id="difficulty" class="neon-input">
+                        <option value="easy">Easy (Random)</option>
+                        <option value="medium" selected>Medium (Standard)</option>
+                        <option value="hard">Hard (Aggressive)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="neon-text">Select Arena:</label>
+                    <select id="mapSelect" class="neon-input">
+                        <option value="0">Classic Maze</option>
+                        <option value="1">The Highway (Open)</option>
+                        <option value="2">The Fortress (Large)</option>
+                        <option value="3">Gridlock (Complex)</option>
+                        <option value="4">The Ring (Circular)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="neon-text" style="color:#FFF">Character Style:</label>
+                    <select id="charSelect" class="neon-input">
+                        <optgroup label="Colors">
+                            <option value="#c0fd5c">Neon Lime (Default)</option>
+                            <option value="#FFFF00">Classic Yellow</option>
+                            <option value="#FF3333">Neon Red</option>
+                        </optgroup>
+                        <optgroup label="Symbiotic Agent">
+                            <option value="img:image_0.png">Blocky Green Square</option>
+                            <option value="img:image_1.png">Green Frame</option>
+                            <option value="img:image_2.png">Crosspad Logo</option>
+                            <option value="img:image_3.png">Corners</option>
+                            <option value="img:image_4.png">Symbiotic</option>
+                        </optgroup>
+                        <optgroup label="Custom">
+                            <option value="custom">Upload Image...</option>
+                        </optgroup>
+                    </select>
+                    <input type="file" id="customImgInput" accept="image/*" class="hidden">
+                    <div id="fileStatus" class="file-status hidden">Image Loaded!</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="neon-text">Ghost Count (1-8):</label>
+                    <input type="number" id="enemyCount" value="4" min="1" max="8" class="neon-input">
+                </div>
+            </div>
+
+            <button id="startBtn" class="neon-button" disabled>START MISSION</button>
+        </div>
+    </div>
+
+    <div id="game-screen" class="screen">
+        <div class="hud neon-text">
+            <span>SCORE: <span id="scoreVal" class="glow">0</span></span>
+            <span>PILOT: <span id="displayPlayerName" class="glow">User</span></span>
+        </div>
+        <div class="canvas-container neon-border-thin">
+            <canvas id="gameCanvas"></canvas>
+            <div id="powerUpIndicator" class="hidden">POWER ACTIVE!</div>
+        </div>
+        
+        <div class="mobile-controls">
+            <div class="d-pad">
+                <button class="neon-button-mobile" onclick="handleMobileInput('up')">▲</button>
+                <div class="middle-row">
+                    <button class="neon-button-mobile" onclick="handleMobileInput('left')">◀</button>
+                    <button class="neon-button-mobile" onclick="handleMobileInput('right')">▶</button>
+                </div>
+                <button class="neon-button-mobile" onclick="handleMobileInput('down')">▼</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-over-screen" class="screen">
+        <h1 class="neon-text glow" style="color: #ff3333;">GAME OVER</h1>
+        <div class="menu-container neon-border">
+            <p class="neon-text">Final Score: <span id="finalScore" class="glow" style="font-size: 2.5em;">0</span></p>
+            
+            <div class="stats-details">
+                <p>Map: <span id="endMap" style="color:white">Classic</span></p>
+                <p>Diff: <span id="endDiff" style="color:white">Medium</span></p>
+                <p>Char: <span id="endChar" style="color:white">Lime</span></p>
+                <p>Ghosts: <span id="endGhosts" style="color:white">4</span></p>
+            </div>
+
+            <div class="btn-group">
+                <button id="shareBtn" class="neon-button share-btn">Share to X</button>
+                <button onclick="location.reload()" class="neon-button">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
